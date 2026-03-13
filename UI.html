@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Jigsaw Puzzle Game - Bootstrap UI</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --clr-bg-main: #d35400;
+            --clr-panel: #FFD194;
+            --clr-panel-dark: #f5e0c3;
+            --clr-text-main: #3F1500;
+            --clr-primary: #4CAF50;
+            --clr-primary-dark: #2E7D32;
+            --clr-gold: #FFD700;
+            --clr-diamond: #00BFFF;
+            --font-main: 'Fredoka', sans-serif;
+            --font-body: 'Nunito', sans-serif;
+        }
+
+        * {
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body,
+        html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--clr-bg-main);
+            background-image: radial-gradient(circle at center, #e67e22 0%, #d35400 100%);
+            font-family: var(--font-body);
+            overflow: hidden;
+        }
+
+        .app-container {
+            width: 100%;
+            height: 100%;
+            background: var(--clr-panel);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* --- Custom Gamified HUD --- */
+        .hud-btn-circle {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--clr-primary);
+            border: 2px solid #fff;
+            box-shadow: 0 4px 0 var(--clr-primary-dark);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            color: #fff;
+            transition: transform 0.1s;
+        }
+
+        .hud-btn-circle:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 var(--clr-primary-dark);
+        }
+
+        .hud-gear {
+            background: #5cb85c;
+        }
+
+        .resource-stack {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid #fff;
+            border-radius: 12px;
+            padding: 2px 6px;
+            min-width: 45px;
+            height: 44px;
+            box-shadow: 0 3px 0 rgba(0, 0, 0, 0.1);
+        }
+
+        .resource-stack .icon {
+            font-size: 16px;
+            line-height: 1;
+        }
+
+        .resource-stack .val {
+            font-weight: 900;
+            font-size: 10px;
+            color: var(--clr-text-main);
+            margin-top: 1px;
+        }
+
+        .resource-plus {
+            width: 24px;
+            height: 24px;
+            background: #f0ad4e;
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 16px;
+            font-weight: 900;
+            border: 1px solid #fff;
+            cursor: pointer;
+        }
+
+        /* --- Screens --- */
+        .screen-wrapper {
+            flex: 1;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .game-screen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.4s ease-out;
+            overflow-y: auto;
+        }
+
+        .game-screen.hidden {
+            transform: translateX(100%);
+            pointer-events: none;
+        }
+
+        /* --- Cards --- */
+        .category-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 10px;
+            box-shadow: 0 8px 0 rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+            transition: transform 0.1s;
+        }
+
+        .category-card:active {
+            transform: scale(0.96);
+        }
+
+        .image-container {
+            width: 100%;
+            aspect-ratio: 1;
+            background: #eee;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 2px solid var(--clr-panel-dark);
+            position: relative;
+        }
+
+        .image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .card-label {
+            text-align: center;
+            font-weight: 800;
+            font-size: 16px;
+            color: #fff;
+            background: var(--clr-text-main);
+            margin: 8px -10px -10px;
+            padding: 8px 0;
+            border-bottom-left-radius: 16px;
+            border-bottom-right-radius: 16px;
+        }
+
+        .lock-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.3);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 50px;
+            border-radius: 12px;
+        }
+
+        .new-badge {
+            position: absolute;
+            bottom: 8px;
+            right: 8px;
+            background: #5cb85c;
+            color: #fff;
+            font-size: 12px;
+            font-weight: 900;
+            padding: 3px 10px;
+            border-radius: 10px;
+            border: 2px solid #fff;
+        }
+
+        /* --- Bottom Tabs --- */
+        .bottom-nav {
+            background: var(--clr-text-main);
+            height: 85px;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            border-top: 5px solid var(--clr-panel-dark);
+            padding: 12px 10px 8px;
+            /* Added more top padding as requested */
+            z-index: 100;
+            box-shadow: 0 -5px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-tab {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            opacity: 0.6;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            width: 25%;
+            height: 100%;
+        }
+
+        .nav-tab.active {
+            opacity: 1;
+            transform: translateY(-8px);
+        }
+
+        .nav-tab-icon {
+            font-size: 24px;
+            margin-bottom: 4px;
+            transition: transform 0.3s;
+        }
+
+        .nav-tab.active .nav-tab-icon {
+            transform: scale(1.4);
+            color: var(--clr-gold);
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+
+        .nav-tab-label {
+            font-size: 12px;
+            font-weight: 800;
+            font-family: var(--font-main);
+            text-transform: uppercase;
+        }
+
+        /* --- Difficulty Modal --- */
+        .modal-custom {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(4px);
+            z-index: 2000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+        }
+
+        .modal-custom.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .difficulty-panel {
+            width: 90%;
+            max-width: 400px;
+            background: var(--clr-text-main);
+            border-radius: 32px;
+            border: 6px solid var(--clr-panel-dark);
+            padding: 30px;
+            position: relative;
+            transform: scale(0.8);
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .modal-custom.active .difficulty-panel {
+            transform: scale(1);
+        }
+
+        .modal-close-btn {
+            position: absolute;
+            top: -15px;
+            right: -15px;
+            width: 40px;
+            height: 40px;
+            background: #d9534f;
+            color: #fff;
+            border: 3px solid #fff;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: 900;
+            cursor: pointer;
+        }
+
+        .preview-box {
+            width: 100%;
+            aspect-ratio: 4/3;
+            background: #000;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 4px solid #6d4c41;
+            position: relative;
+        }
+
+        .preview-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .sel-btn {
+            width: 32px;
+            height: 32px;
+            background: var(--clr-primary);
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: 900;
+            cursor: pointer;
+        }
+
+        .play-btn-large {
+            width: 100%;
+            background: var(--clr-primary);
+            color: #fff;
+            border: none;
+            padding: 15px;
+            border-radius: 16px;
+            font-family: var(--font-main);
+            font-size: 24px;
+            box-shadow: 0 6px 0 var(--clr-primary-dark);
+            cursor: pointer;
+            transition: transform 0.1s;
+        }
+
+        .play-btn-large:active {
+            transform: translateY(3px);
+            box-shadow: 0 3px 0 var(--clr-primary-dark);
+        }
+
+        /* --- Gameplay --- */
+        .game-board {
+            width: 100%;
+            aspect-ratio: 1;
+            max-width: 500px;
+            background: #fff;
+            border-radius: 24px;
+            border: 8px solid var(--clr-text-main);
+            box-shadow: 0 12px 0 rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+            margin: 0 auto;
+        }
+
+        .piece-tray-panel {
+            background: rgba(0, 0, 0, 0.1);
+            border-radius: 20px;
+            padding: 15px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .tray-item {
+            width: 80px;
+            height: 80px;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 0 rgba(0, 0, 0, 0.1);
+        }
+
+        .action-icon-box {
+            width: 60px;
+            height: 60px;
+            background: #f0ad4e;
+            border: 3px solid #fff;
+            border-radius: 16px;
+            box-shadow: 0 6px 0 #b17e33;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 26px;
+            color: #fff;
+            cursor: pointer;
+            transition: transform 0.1s;
+        }
+
+        .action-icon-box:active {
+            transform: translateY(3px);
+            box-shadow: 0 3px 0 #b17e33;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="app-container">
+        <!-- Top HUD -->
+        <header
+            class="d-flex justify-content-between align-items-center px-2 py-2 bg-black bg-opacity-10 border-bottom border-black border-opacity-10">
+            <div class="d-flex align-items-center gap-2">
+                <div id="back-btn" class="hud-btn-circle" style="width: 38px; height: 38px;" onclick="goHome()">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M15 18l-6-6 6-6" />
+                    </svg>
+                </div>
+                <h1 class="m-0 fw-bold"
+                    style="font-family: var(--font-main); color: var(--clr-text-main); font-size: clamp(1.3rem, 5vw, 2rem); text-shadow: 0 2px 0 rgba(0,0,0,0.1); white-space: nowrap;">
+                    Monu Puzzle</h1>
+            </div>
+
+            <div class="d-flex align-items-center gap-2">
+                <div class="resource-stack">
+                    <span class="icon">💎</span>
+                    <span class="val">44</span>
+                </div>
+                <div class="resource-stack">
+                    <span class="icon">🪙</span>
+                    <span class="val">2000</span>
+                </div>
+                <div class="hud-btn-circle hud-gear" style="width: 38px; height: 38px;">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="3"></circle>
+                        <path
+                            d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z">
+                        </path>
+                    </svg>
+                </div>
+            </div>
+        </header>
+
+        <div class="screen-wrapper">
+            <!-- Home Screen -->
+            <div id="screen-home" class="game-screen">
+                <div class="container py-3">
+                    <div class="text-center mb-4">
+                        <h1 class="fw-bold mb-1"
+                            style="font-family: var(--font-main); color: var(--clr-text-main); font-size: 3.5rem; text-shadow: 0 4px 0 rgba(0,0,0,0.1);">
+                            Monu Puzzle</h1>
+                        <p class="text-uppercase fw-900 letter-spacing-2 opacity-50 small mb-0"
+                            style="letter-spacing: 3px;">India's Cultural Jigsaw</p>
+                    </div>
+                    <div class="row row-cols-2 row-cols-sm-3 row-cols-md-4 row-cols-lg-5 g-3 g-md-4">
+                        <div class="col">
+                            <div class="category-card"
+                                onclick="showDifficulty('Culture', 'assests/images/img 1.jpeg')">
+                                <div class="image-container">
+                                    <img src="assests/images/img 1.jpeg" alt="Culture">
+                                </div>
+                                <div class="card-label">Culture</div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="category-card"
+                                onclick="showDifficulty('Arts', 'assests/images/img 2.jpeg')">
+                                <div class="image-container">
+                                    <img src="assests/images/img 2.jpeg" alt="Arts">
+                                </div>
+                                <div class="card-label">Arts</div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="category-card" onclick="showDifficulty('Dance', 'assests/images/img 3.jpeg')">
+                                <div class="image-container">
+                                    <img src="assests/images/img 3.jpeg" alt="Dance">
+                                </div>
+                                <div class="card-label">Dance</div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="category-card" onclick="showDifficulty('Events', 'assests/images/img 4.jpeg')">
+                                <div class="image-container">
+                                    <img src="assests/images/img 4.jpeg" alt="Events">
+                                </div>
+                                <div class="card-label">Events</div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="category-card" onclick="showDifficulty('Museums', 'assests/images/img 5.jpeg')">
+                                <div class="image-container">
+                                    <img src="assests/images/img 5.jpeg" alt="Museums">
+                                </div>
+                                <div class="card-label">Museums</div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="category-card" onclick="showDifficulty('Castles', 'assests/images/img 6.jpeg')">
+                                <div class="image-container">
+                                    <img src="assests/images/img 6.jpeg" alt="Castles">
+                                </div>
+                                <div class="card-label">Castles</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Daily Screen -->
+            <div id="screen-daily" class="game-screen hidden">
+                <div class="container py-5 text-center">
+                    <div class="bg-white bg-opacity-25 rounded-4 p-5 border border-white border-opacity-50">
+                        <h2 class="fw-bold mb-3" style="font-family: var(--font-main); color: var(--clr-text-main);">
+                            Daily Challenge</h2>
+                        <div class="fs-1 mb-4">☀️</div>
+                        <p class="mb-4 text-muted fw-bold">Come back every day for unique rewards and special puzzles!
+                        </p>
+                        <div class="d-grid gap-2 col-mx-auto">
+                            <button class="btn btn-warning fw-bold py-3 rounded-pill shadow">Unlock Today's
+                                Puzzle</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Journey Screen -->
+            <div id="screen-journey" class="game-screen hidden">
+                <div class="container py-5 text-center">
+                    <div class="bg-white bg-opacity-25 rounded-4 p-5 border border-white border-opacity-50">
+                        <h2 class="fw-bold mb-3" style="font-family: var(--font-main); color: var(--clr-text-main);">
+                            Quest Journey</h2>
+                        <div class="fs-1 mb-4">🗺️</div>
+                        <p class="mb-4 text-muted fw-bold">Explore the map and unlock new territories by completing
+                            puzzles.</p>
+                        <div class="progress mb-4" style="height: 25px;">
+                            <div class="progress-bar progress-bar-striped progress-bar-animated bg-success"
+                                role="progressbar" style="width: 35%">Level 5 (35%)</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Profile Screen -->
+            <div id="screen-profile" class="game-screen hidden">
+                <div class="container py-5 text-center">
+                    <div class="bg-white bg-opacity-25 rounded-4 p-5 border border-white border-opacity-50">
+                        <h2 class="fw-bold mb-3" style="font-family: var(--font-main); color: var(--clr-text-main);">My
+                            Stats</h2>
+                        <div class="fs-1 mb-4">🏆</div>
+                        <div class="row g-3 mb-4">
+                            <div class="col-6">
+                                <div class="bg-dark bg-opacity-10 p-3 rounded-3">
+                                    <div class="small fw-bold text-uppercase opacity-50">Puzzles</div>
+                                    <div class="h4 fw-bold m-0" style="color: var(--clr-text-main);">128</div>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="bg-dark bg-opacity-10 p-3 rounded-3">
+                                    <div class="small fw-bold text-uppercase opacity-50">Stars</div>
+                                    <div class="h4 fw-bold m-0" style="color: var(--clr-gold);">450</div>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary w-100 fw-bold py-2 rounded-3">Edit Profile</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Gameplay Screen -->
+            <div id="screen-play" class="game-screen hidden">
+                <div class="container h-100 py-3">
+                    <div class="row h-100 g-4">
+                        <div class="col-lg-7 d-flex align-items-center justify-content-center">
+                            <div class="game-board">
+                                <div class="row g-1 h-100 m-0">
+                                    <div class="col-6"
+                                        style="background: url('assets/generated/animals.png'); background-size: 200% 200%; background-position: top left;">
+                                    </div>
+                                    <div class="col-6 bg-light bg-opacity-50"></div>
+                                    <div class="col-6"
+                                        style="background: url('assets/generated/animals.png'); background-size: 200% 200%; background-position: bottom left;">
+                                    </div>
+                                    <div class="col-6"
+                                        style="background: url('assets/generated/animals.png'); background-size: 200% 200%; background-position: bottom right;">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-5 d-flex flex-column gap-4">
+                            <div class="piece-tray-panel flex-grow-1 overflow-auto">
+                                <div class="tray-item"><img src="assets/generated/animals.png" class="img-fluid rounded"
+                                        style="clip-path: inset(0 50% 50% 0);"></div>
+                                <div class="tray-item"><img src="assets/generated/animals.png" class="img-fluid rounded"
+                                        style="clip-path: inset(0 0 50% 50%);"></div>
+                                <div class="tray-item d-flex align-items-center justify-content-center fs-2 text-muted">
+                                    🧩</div>
+                            </div>
+
+                            <div class="row row-cols-4 g-2">
+                                <div class="col text-center">
+                                    <div class="action-icon-box mx-auto">🖼️</div>
+                                    <span class="d-block mt-2 small fw-bold text-uppercase"
+                                        style="font-size: 10px; color: var(--clr-text-main);">Preview</span>
+                                </div>
+                                <div class="col text-center">
+                                    <div class="action-icon-box mx-auto">🔀</div>
+                                    <span class="d-block mt-2 small fw-bold text-uppercase"
+                                        style="font-size: 10px; color: var(--clr-text-main);">Shuffle</span>
+                                </div>
+                                <div class="col text-center">
+                                    <div class="action-icon-box mx-auto">💡</div>
+                                    <span class="d-block mt-2 small fw-bold text-uppercase"
+                                        style="font-size: 10px; color: var(--clr-text-main);">Hint</span>
+                                </div>
+                                <div class="col text-center" onclick="goHome()">
+                                    <div class="action-icon-box mx-auto">🔄</div>
+                                    <span class="d-block mt-2 small fw-bold text-uppercase"
+                                        style="font-size: 10px; color: var(--clr-text-main);">Restart</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <div class="nav-tab active" onclick="switchTab('home', this)">
+                <div class="nav-tab-icon">🧩</div>
+                <div class="nav-tab-label">Home</div>
+            </div>
+            <div class="nav-tab" onclick="switchTab('daily', this)">
+                <div class="nav-tab-icon">☀️</div>
+                <div class="nav-tab-label">Daily</div>
+            </div>
+            <div class="nav-tab" onclick="switchTab('journey', this)">
+                <div class="nav-tab-icon">🗺️</div>
+                <div class="nav-tab-label">Journey</div>
+            </div>
+            <div class="nav-tab" onclick="switchTab('profile', this)">
+                <div class="nav-tab-icon">🏆</div>
+                <div class="nav-tab-label">Profile</div>
+            </div>
+        </nav>
+
+        <!-- Custom Modal -->
+        <div id="modal-difficulty" class="modal-custom">
+            <div class="difficulty-panel">
+                <div class="modal-close-btn" onclick="closeModal()">×</div>
+                <h3 class="modal-title fw-bold">Select Difficulty</h3>
+
+                <div class="preview-box mb-4">
+                    <img id="modal-img" src="assets/generated/animals.png" alt="Preview">
+                    <div class="d-flex justify-content-between position-absolute w-100 top-50 translate-middle-y px-2">
+                        <div class="hud-btn-circle" style="width:32px; height:32px; background: rgba(255,255,255,0.3);">
+                            ‹</div>
+                        <div class="hud-btn-circle" style="width:32px; height:32px; background: rgba(255,255,255,0.3);">
+                            ›</div>
+                    </div>
+                </div>
+
+                <div class="text-center mb-4">
+                    <span class="d-block small fw-bold text-warning text-uppercase mb-2">Number of pieces</span>
+                    <div class="d-flex align-items-center justify-content-center gap-3">
+                        <div class="sel-btn">−</div>
+                        <div
+                            class="bg-white bg-opacity-10 rounded-pill px-4 py-2 text-white fw-bold fs-5 d-flex align-items-center gap-2">
+                            <span class="text-warning">🧩</span> 16
+                        </div>
+                        <div class="sel-btn">+</div>
+                    </div>
+                </div>
+
+                <button class="play-btn-large" onclick="startGame()">Play</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const allScreens = {
+            home: document.getElementById('screen-home'),
+            daily: document.getElementById('screen-daily'),
+            journey: document.getElementById('screen-journey'),
+            profile: document.getElementById('screen-profile'),
+            play: document.getElementById('screen-play')
+        };
+        const modal = document.getElementById('modal-difficulty');
+        const modalImg = document.getElementById('modal-img');
+        const backBtn = document.getElementById('back-btn');
+        let selectedImage = '';
+
+        function switchTab(tabId, el) {
+            // Update Navigation Active State
+            document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+            el.classList.add('active');
+
+            // Hide All Screens
+            Object.values(allScreens).forEach(screen => screen.classList.add('hidden'));
+
+            // Show Target Screen
+            if (allScreens[tabId]) {
+                allScreens[tabId].classList.remove('hidden');
+            }
+
+            // Manage HUD elements
+            backBtn.classList.add('invisible');
+        }
+
+        function showDifficulty(name, img) {
+            selectedImage = img;
+            modalImg.src = img;
+            modal.classList.add('active');
+        }
+
+        function closeModal() {
+            modal.classList.remove('active');
+        }
+
+        function startGame() {
+            closeModal();
+            
+            // Update play screen images
+            const boardPieces = document.querySelectorAll('#screen-play .game-board .col-6');
+            boardPieces.forEach(p => {
+                if (p.style.backgroundImage || p.getAttribute('style')?.includes('background: url')) {
+                    p.style.backgroundImage = `url('${selectedImage}')`;
+                }
+            });
+            
+            const trayImages = document.querySelectorAll('#screen-play .tray-item img');
+            trayImages.forEach(img => {
+                img.src = selectedImage;
+            });
+
+            // Hide all main screens
+            Object.values(allScreens).forEach(screen => screen.classList.add('hidden'));
+            // Show play screen
+            allScreens.play.classList.remove('hidden');
+            backBtn.classList.remove('invisible');
+        }
+
+        function goHome() {
+            // Find the active tab to return to
+            const activeTabLabel = document.querySelector('.nav-tab.active .nav-tab-label').innerText.toLowerCase();
+            switchTab(activeTabLabel, document.querySelector('.nav-tab.active'));
+        }
+
+        // Initialize back button state
+        backBtn.classList.add('invisible');
+    </script>
+</body>
+
+</html>
