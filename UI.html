@@ -12,7 +12,7 @@
         rel="stylesheet">
     <style>
         :root {
-            --clr-bg-main: #d35400;
+            /* --clr-bg-main: #d35400; */
             --clr-panel: #FFD194;
             --clr-panel-dark: #f5e0c3;
             --clr-text-main: #3F1500;
@@ -473,8 +473,7 @@
                     </div>
                     <div class="row row-cols-2 row-cols-sm-3 row-cols-md-4 row-cols-lg-5 g-3 g-md-4">
                         <div class="col">
-                            <div class="category-card"
-                                onclick="showDifficulty('Culture', 'assests/images/img 1.jpeg')">
+                            <div class="category-card" onclick="showDifficulty('Culture', 'assests/images/img 1.jpeg')">
                                 <div class="image-container">
                                     <img src="assests/images/img 1.jpeg" alt="Culture">
                                 </div>
@@ -482,8 +481,7 @@
                             </div>
                         </div>
                         <div class="col">
-                            <div class="category-card"
-                                onclick="showDifficulty('Arts', 'assests/images/img 2.jpeg')">
+                            <div class="category-card" onclick="showDifficulty('Arts', 'assests/images/img 2.jpeg')">
                                 <div class="image-container">
                                     <img src="assests/images/img 2.jpeg" alt="Arts">
                                 </div>
@@ -742,7 +740,7 @@
 
         function startGame() {
             closeModal();
-            
+
             // Update play screen images
             const boardPieces = document.querySelectorAll('#screen-play .game-board .col-6');
             boardPieces.forEach(p => {
@@ -750,7 +748,7 @@
                     p.style.backgroundImage = `url('${selectedImage}')`;
                 }
             });
-            
+
             const trayImages = document.querySelectorAll('#screen-play .tray-item img');
             trayImages.forEach(img => {
                 img.src = selectedImage;
