@@ -231,20 +231,23 @@
         /* ── Floating Premium Dock (Final Visibility Fix) ── */
         .bottom-nav {
             position: fixed;
-            bottom: 20px; /* Floating above the bottom */
+            bottom: 20px;
+            /* Floating above the bottom */
             left: 50%;
             transform: translateX(-50%);
             width: 92%;
             max-width: 500px;
-            background: rgba(45, 20, 9, 0.96); /* Crystal Mahogany */
+            background: rgba(45, 20, 9, 0.96);
+            /* Crystal Mahogany */
             height: 76px;
             display: flex;
             justify-content: space-around;
             align-items: center;
             border: 1.5px solid rgba(255, 255, 255, 0.12);
-            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.5), 
-                        inset 0 0 15px rgba(255, 255, 255, 0.03);
-            z-index: 10000; /* Maximum priority */
+            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.5),
+                inset 0 0 15px rgba(255, 255, 255, 0.03);
+            z-index: 10000;
+            /* Maximum priority */
             border-radius: 24px;
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
@@ -268,7 +271,7 @@
             font-size: 24px;
             margin-bottom: 2px;
             transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-            filter: drop-shadow(0 0 2px rgba(0,0,0,0.5));
+            filter: drop-shadow(0 0 2px rgba(0, 0, 0, 0.5));
         }
 
         .nav-tab-label {
@@ -281,7 +284,8 @@
         }
 
         .nav-tab.active {
-            color: #ff9800; /* Brighter Orange */
+            color: #ff9800;
+            /* Brighter Orange */
         }
 
         .nav-tab.active .nav-tab-icon {
@@ -310,8 +314,17 @@
         }
 
         @keyframes navTabGlow {
-            0%, 100% { opacity: 0.8; transform: scaleX(1); }
-            50% { opacity: 1; transform: scaleX(1.3); }
+
+            0%,
+            100% {
+                opacity: 0.8;
+                transform: scaleX(1);
+            }
+
+            50% {
+                opacity: 1;
+                transform: scaleX(1.3);
+            }
         }
 
         /* --- Difficulty Modal --- */
@@ -1034,8 +1047,15 @@
         }
 
         @keyframes avatarPop {
-            from { transform: scale(0.7); opacity: 0; }
-            to   { transform: scale(1);   opacity: 1; }
+            from {
+                transform: scale(0.7);
+                opacity: 0;
+            }
+
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
         }
 
         .profile-avatar-img {
@@ -1065,16 +1085,17 @@
         /* XP Bar */
         .xp-bar-wrap {
             height: 8px;
-            background: rgba(0,0,0,0.07);
+            background: rgba(0, 0, 0, 0.07);
             border-radius: 10px;
             overflow: hidden;
             margin: 6px 0 2px;
         }
+
         .xp-bar-fill {
             height: 100%;
             background: linear-gradient(90deg, #f39c12, #e67e22);
             border-radius: 10px;
-            box-shadow: 0 0 10px rgba(243,156,18,0.5);
+            box-shadow: 0 0 10px rgba(243, 156, 18, 0.5);
             transition: width 1.2s cubic-bezier(0.34, 1.56, 0.64, 1);
         }
 
@@ -1091,10 +1112,11 @@
             border-radius: 16px;
             padding: 12px 6px;
             text-align: center;
-            border: 1.5px solid rgba(255,255,255,0.7);
-            box-shadow: 0 4px 10px rgba(63,21,0,0.06);
+            border: 1.5px solid rgba(255, 255, 255, 0.7);
+            box-shadow: 0 4px 10px rgba(63, 21, 0, 0.06);
             transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
         }
+
         .profile-stat-card:hover {
             transform: translateY(-4px);
         }
@@ -1139,6 +1161,7 @@
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
             transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
         }
+
         .prof-badge-circle:hover {
             transform: scale(1.15) rotate(-5deg);
         }
@@ -1760,20 +1783,22 @@
         .tray-scroll-area::-webkit-scrollbar {
             width: 5px;
         }
+
         .tray-scroll-area::-webkit-scrollbar-thumb {
             background: #eee;
             border-radius: 10px;
         }
+
         /* --- Enhanced Profile Tab Bar --- */
         .prof-tab-bar {
             background: #fff;
             margin: 15px 15px 0;
             padding: 5px;
             border-radius: 24px;
-            box-shadow: 0 8px 25px rgba(63,21,0,0.1);
+            box-shadow: 0 8px 25px rgba(63, 21, 0, 0.1);
             display: flex;
             position: relative;
-            border: 1.5px solid rgba(63,21,0,0.06);
+            border: 1.5px solid rgba(63, 21, 0, 0.06);
             overflow: hidden;
         }
 
@@ -1815,13 +1840,27 @@
 
         /* --- Global Screen & Content Animations --- */
         @keyframes screenSlideIn {
-            from { opacity: 0; transform: translateX(30px) scale(0.98); }
-            to { opacity: 1; transform: translateX(0) scale(1); }
+            from {
+                opacity: 0;
+                transform: translateX(30px) scale(0.98);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0) scale(1);
+            }
         }
 
         @keyframes cardFadeInUp {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
         .stagger-card {
@@ -1830,11 +1869,17 @@
         }
 
         /* Press Interaction for All Premium Buttons */
-        .play-btn-large, .btn-action-premium, .hud-btn-circle, .category-card {
+        .play-btn-large,
+        .btn-action-premium,
+        .hud-btn-circle,
+        .category-card {
             transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.2s;
         }
-        
-        .play-btn-large:active, .btn-action-premium:active, .hud-btn-circle:active, .category-card:active {
+
+        .play-btn-large:active,
+        .btn-action-premium:active,
+        .hud-btn-circle:active,
+        .category-card:active {
             transform: scale(0.95);
         }
 
@@ -1844,6 +1889,7 @@
             align-items: center;
             margin-bottom: 14px;
         }
+
         .prof-status-title {
             font-size: 1rem;
             font-weight: 900;
@@ -1853,13 +1899,14 @@
             gap: 8px;
             font-family: var(--font-main);
         }
+
         .prof-status-count {
             font-size: 0.7rem;
             font-weight: 800;
             color: #f39c12;
             text-transform: uppercase;
             letter-spacing: 1px;
-            background: rgba(243,156,18,0.12);
+            background: rgba(243, 156, 18, 0.12);
             padding: 3px 10px;
             border-radius: 50px;
         }
@@ -1868,34 +1915,41 @@
             background: #fff;
             border-radius: 22px;
             overflow: hidden;
-            box-shadow: 0 10px 30px rgba(63,21,0,0.1);
+            box-shadow: 0 10px 30px rgba(63, 21, 0, 0.1);
             position: relative;
             cursor: pointer;
             transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s;
             border: 2px solid #fff;
         }
+
         .prof-progress-card:hover {
             transform: translateY(-6px);
-            box-shadow: 0 20px 40px rgba(63,21,0,0.15);
+            box-shadow: 0 20px 40px rgba(63, 21, 0, 0.15);
         }
+
         .prof-card-img-wrap {
             height: 185px;
             position: relative;
         }
+
         .prof-card-img-wrap img {
             width: 100%;
             height: 100%;
             object-fit: cover;
         }
+
         .prof-card-overlay {
             position: absolute;
-            bottom: 0; left: 0; right: 0;
-            background: linear-gradient(0deg, rgba(0,0,0,0.85) 0%, transparent 100%);
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(0deg, rgba(0, 0, 0, 0.85) 0%, transparent 100%);
             padding: 22px 16px 14px;
             display: flex;
             justify-content: space-between;
             align-items: flex-end;
         }
+
         .prof-card-name {
             color: #fff;
             font-weight: 900;
@@ -1903,28 +1957,33 @@
             margin: 0;
             font-family: var(--font-main);
         }
+
         .prof-card-pct {
-            background: rgba(255,255,255,0.18);
+            background: rgba(255, 255, 255, 0.18);
             backdrop-filter: blur(6px);
             color: #fff;
             padding: 3px 12px;
             border-radius: 50px;
             font-size: 0.75rem;
             font-weight: 900;
-            border: 1px solid rgba(255,255,255,0.25);
+            border: 1px solid rgba(255, 255, 255, 0.25);
         }
+
         .prof-prog-bar-wrap {
             height: 7px;
-            background: rgba(0,0,0,0.07);
+            background: rgba(0, 0, 0, 0.07);
         }
+
         .prof-prog-bar-fill {
             height: 100%;
             background: linear-gradient(90deg, #f39c12, #e67e22);
-            box-shadow: 0 0 8px rgba(243,156,18,0.4);
+            box-shadow: 0 0 8px rgba(243, 156, 18, 0.4);
         }
+
         .prof-active-pill {
             position: absolute;
-            top: 12px; left: 12px;
+            top: 12px;
+            left: 12px;
             background: #f39c12;
             color: #fff;
             font-size: 8.5px;
@@ -1934,55 +1993,77 @@
             border-radius: 50px;
             border: 2px solid #fff;
             text-transform: uppercase;
-            box-shadow: 0 3px 8px rgba(243,156,18,0.5);
+            box-shadow: 0 3px 8px rgba(243, 156, 18, 0.5);
             animation: livePulse 1.5s infinite;
         }
+
         @keyframes livePulse {
-            0%, 100% { box-shadow: 0 0 0 0 rgba(243,156,18,0.5); }
-            50%  { box-shadow: 0 0 0 8px rgba(243,156,18,0); }
+
+            0%,
+            100% {
+                box-shadow: 0 0 0 0 rgba(243, 156, 18, 0.5);
+            }
+
+            50% {
+                box-shadow: 0 0 0 8px rgba(243, 156, 18, 0);
+            }
         }
 
         .prof-complete-card {
             background: #fff;
             border-radius: 18px;
             overflow: hidden;
-            box-shadow: 0 6px 20px rgba(63,21,0,0.07);
+            box-shadow: 0 6px 20px rgba(63, 21, 0, 0.07);
             position: relative;
             cursor: pointer;
             transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
             border: 2px solid #fff;
         }
-        .prof-complete-card:hover { transform: translateY(-5px) scale(1.02); }
+
+        .prof-complete-card:hover {
+            transform: translateY(-5px) scale(1.02);
+        }
+
         .prof-complete-img {
             height: 130px;
             position: relative;
             overflow: hidden;
         }
+
         .prof-complete-img img {
-            width: 100%; height: 100%;
+            width: 100%;
+            height: 100%;
             object-fit: cover;
             transition: transform 0.4s ease;
         }
-        .prof-complete-card:hover .prof-complete-img img { transform: scale(1.08); }
+
+        .prof-complete-card:hover .prof-complete-img img {
+            transform: scale(1.08);
+        }
+
         .prof-done-check {
             position: absolute;
-            top: 8px; right: 8px;
+            top: 8px;
+            right: 8px;
             background: #27ae60;
             color: #fff;
-            width: 26px; height: 26px;
+            width: 26px;
+            height: 26px;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
             font-size: 12px;
             font-weight: 900;
-            box-shadow: 0 4px 10px rgba(39,174,96,0.4);
+            box-shadow: 0 4px 10px rgba(39, 174, 96, 0.4);
             border: 2px solid #fff;
         }
+
         .prof-done-badge {
             position: absolute;
-            bottom: 8px; right: 8px;
-            background: rgba(39,174,96,0.85);
+            bottom: 8px;
+            right: 8px;
+            background: rgba(39, 174, 96, 0.85);
             color: #fff;
             padding: 2px 8px;
             border-radius: 6px;
@@ -1990,22 +2071,30 @@
             font-weight: 900;
             letter-spacing: 1.5px;
         }
+
         .prof-complete-label {
             position: absolute;
-            bottom: 8px; left: 10px;
+            bottom: 8px;
+            left: 10px;
             color: #fff;
             font-weight: 900;
             font-size: 0.8rem;
-            text-shadow: 0 2px 4px rgba(0,0,0,0.6);
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.6);
             font-family: var(--font-main);
         }
+
         .prof-complete-footer {
             padding: 8px 12px;
             display: flex;
             justify-content: space-between;
             align-items: center;
         }
-        .prof-stars { color: #f39c12; font-size: 11px; }
+
+        .prof-stars {
+            color: #f39c12;
+            font-size: 11px;
+        }
+
         .prof-coins-chip {
             font-size: 9px;
             font-weight: 900;
@@ -2014,6 +2103,7 @@
             padding: 2px 8px;
             border-radius: 50px;
         }
+
         /* --- Settings Toggle & Card Styles --- */
         .settings-container {
             padding: 0 15px;
@@ -3120,6 +3210,7 @@
                             </div>
                         </div>
                     </div>
+
                 </div>
                 <div class="saga-fixed-panel">
                     <div class="saga-reward-pill">
@@ -3151,17 +3242,24 @@
                         </div>
 
                         <div class="text-center mt-4 px-4">
-                            <h3 class="fw-900 mb-0" style="font-family:var(--font-main);color:var(--clr-text-main);font-size:1.6rem;letter-spacing:-0.5px;">Bhanu Teja</h3>
-                            <p class="mb-1" style="color:#a0745a;font-size:0.8rem;font-weight:700;">🇮🇳 India&apos;s Cultural Explorer</p>
+                            <h3 class="fw-900 mb-0"
+                                style="font-family:var(--font-main);color:var(--clr-text-main);font-size:1.6rem;letter-spacing:-0.5px;">
+                                Bhanu Teja</h3>
+                            <p class="mb-1" style="color:#a0745a;font-size:0.8rem;font-weight:700;">🇮🇳 India&apos;s
+                                Cultural Explorer</p>
                             <!-- XP Bar -->
                             <div style="display:flex;align-items:center;gap:8px;margin:10px 0 4px;">
-                                <span style="font-size:9px;font-weight:900;color:#a0745a;text-transform:uppercase;letter-spacing:1px;white-space:nowrap;">XP</span>
+                                <span
+                                    style="font-size:9px;font-weight:900;color:#a0745a;text-transform:uppercase;letter-spacing:1px;white-space:nowrap;">XP</span>
                                 <div class="xp-bar-wrap" style="flex:1;">
                                     <div class="xp-bar-fill" id="xp-fill-bar" style="width:65%;"></div>
                                 </div>
-                                <span style="font-size:9px;font-weight:900;color:#a0745a;white-space:nowrap;">3250 / 5000</span>
+                                <span style="font-size:9px;font-weight:900;color:#a0745a;white-space:nowrap;">3250 /
+                                    5000</span>
                             </div>
-                            <p style="font-size:8px;color:#bbb;font-weight:700;letter-spacing:1px;text-transform:uppercase;">650 XP to Level 13</p>
+                            <p
+                                style="font-size:8px;color:#bbb;font-weight:700;letter-spacing:1px;text-transform:uppercase;">
+                                650 XP to Level 13</p>
                         </div>
 
                         <!-- 4-stat chips -->
@@ -3219,7 +3317,9 @@
                                 <div class="prof-active-pill">🔴 Live</div>
                                 <div class="prof-card-overlay">
                                     <div>
-                                        <p class="mb-0" style="color:rgba(255,255,255,0.7);font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:1px;">In Progress</p>
+                                        <p class="mb-0"
+                                            style="color:rgba(255,255,255,0.7);font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:1px;">
+                                            In Progress</p>
                                         <h3 class="prof-card-name">Sanchi Stupa</h3>
                                     </div>
                                     <div class="prof-card-pct">65%</div>
@@ -3228,7 +3328,8 @@
                             <div class="prof-prog-bar-wrap">
                                 <div class="prof-prog-bar-fill" style="width:65%;"></div>
                             </div>
-                            <div style="padding:10px 16px;display:flex;justify-content:space-between;align-items:center;">
+                            <div
+                                style="padding:10px 16px;display:flex;justify-content:space-between;align-items:center;">
                                 <span style="font-size:10px;font-weight:800;color:#999;">32 Pieces • Medium</span>
                                 <span style="font-size:10px;font-weight:900;color:#e67e22;">🪙 +50 on complete</span>
                             </div>
@@ -3351,18 +3452,29 @@
                         </div>
 
                         <!-- Journey Progress Banner -->
-                        <div style="background:#fff;border-radius:22px;padding:18px;box-shadow:0 6px 20px rgba(63,21,0,0.08);border:2px solid #fff3e0;">
-                            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+                        <div
+                            style="background:#fff;border-radius:22px;padding:18px;box-shadow:0 6px 20px rgba(63,21,0,0.08);border:2px solid #fff3e0;">
+                            <div
+                                style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
                                 <div>
-                                    <p class="mb-0" style="font-size:9px;font-weight:900;text-transform:uppercase;letter-spacing:1.5px;color:#f39c12;">Chapter 01</p>
-                                    <p class="mb-0 fw-900" style="font-size:1rem;color:var(--clr-text-main);font-family:var(--font-main);">Discovery Quest</p>
+                                    <p class="mb-0"
+                                        style="font-size:9px;font-weight:900;text-transform:uppercase;letter-spacing:1.5px;color:#f39c12;">
+                                        Chapter 01</p>
+                                    <p class="mb-0 fw-900"
+                                        style="font-size:1rem;color:var(--clr-text-main);font-family:var(--font-main);">
+                                        Discovery Quest</p>
                                 </div>
-                                <div style="font-size:0.9rem;font-weight:900;color:#e67e22;font-family:var(--font-main);">3/10</div>
+                                <div
+                                    style="font-size:0.9rem;font-weight:900;color:#e67e22;font-family:var(--font-main);">
+                                    3/10</div>
                             </div>
                             <div style="height:10px;background:#f5ece4;border-radius:10px;overflow:hidden;">
-                                <div style="height:100%;width:30%;background:linear-gradient(90deg,#f39c12,#e67e22);border-radius:10px;box-shadow:0 0 10px rgba(243,156,18,0.4);"></div>
+                                <div
+                                    style="height:100%;width:30%;background:linear-gradient(90deg,#f39c12,#e67e22);border-radius:10px;box-shadow:0 0 10px rgba(243,156,18,0.4);">
+                                </div>
                             </div>
-                            <p style="font-size:9px;color:#bbb;font-weight:700;margin-top:6px;text-align:right;">7 levels remaining</p>
+                            <p style="font-size:9px;color:#bbb;font-weight:700;margin-top:6px;text-align:right;">7
+                                levels remaining</p>
                         </div>
                     </div>
 
@@ -3372,12 +3484,17 @@
 
                             <!-- User Card -->
                             <div class="settings-group" style="text-align:center;padding:24px 20px;">
-                                <div style="width:64px;height:64px;border-radius:50%;border:3px solid #f39c12;overflow:hidden;margin:0 auto 10px;box-shadow:0 6px 18px rgba(243,156,18,0.3);">
-                                    <img src="assests/images/img 1.jpeg" alt="Avatar" style="width:100%;height:100%;object-fit:cover;">
+                                <div
+                                    style="width:64px;height:64px;border-radius:50%;border:3px solid #f39c12;overflow:hidden;margin:0 auto 10px;box-shadow:0 6px 18px rgba(243,156,18,0.3);">
+                                    <img src="assests/images/img 1.jpeg" alt="Avatar"
+                                        style="width:100%;height:100%;object-fit:cover;">
                                 </div>
-                                <h5 class="fw-900 mb-0" style="font-family:var(--font-main);color:var(--clr-text-main);">Bhanu Teja</h5>
+                                <h5 class="fw-900 mb-0"
+                                    style="font-family:var(--font-main);color:var(--clr-text-main);">Bhanu Teja</h5>
                                 <p class="small" style="color:#a0745a;margin-bottom:10px;">bhanu.teja@example.com</p>
-                                <span class="badge" style="background:linear-gradient(135deg,#f39c12,#e67e22);color:#fff;padding:5px 16px;border-radius:50px;font-size:0.7rem;letter-spacing:1px;">⭐ PREMIUM MEMBER</span>
+                                <span class="badge"
+                                    style="background:linear-gradient(135deg,#f39c12,#e67e22);color:#fff;padding:5px 16px;border-radius:50px;font-size:0.7rem;letter-spacing:1px;">⭐
+                                    PREMIUM MEMBER</span>
                             </div>
 
                             <div class="settings-group">
@@ -3604,7 +3721,7 @@
                 if (key === tabId) {
                     screen.classList.remove('hidden');
                     screen.style.animation = 'screenSlideIn 0.5s cubic-bezier(0.19, 1, 0.22, 1) both';
-                    
+
                     // Special: Trigger staggered entrance for cards if Home
                     if (key === 'home') {
                         animateHomeCards();
@@ -4076,7 +4193,7 @@
                     categoriesGrid.classList.add('hidden');
                     quizContent.classList.remove('hidden');
                 }
-                
+
                 // Trigger fade in
                 requestAnimationFrame(() => {
                     puzzlesContent.style.opacity = '1';
